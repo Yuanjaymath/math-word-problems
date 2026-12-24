@@ -1,0 +1,18 @@
+/* 教學影片頁：七、八年級共用。整頁剛好一個畫面，上方一列按鈕，其餘空間全給影片 */
+body.watching>.credit{display:none}
+.vpage{height:100vh;height:100dvh;padding:8px 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.vbar{flex:none;display:flex;align-items:center;gap:8px}
+.vnav{display:flex;gap:8px}
+.vbar h1{font-size:20px;line-height:1.3;margin:0 4px;white-space:nowrap}
+.vbar .nav{min-height:36px;padding:3px 13px 3px 9px;gap:5px;font-size:15px;line-height:1.5;border-width:2px;box-shadow:0 3px 0 var(--d);white-space:nowrap}
+.vbar .nav svg{width:18px;height:18px}
+.vbar .nav:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--d)}
+.vbar .chaps{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 0 auto}
+.vbar .chaps button{min-height:34px;padding:3px 12px;font-size:15px;line-height:1.5;white-space:nowrap}
+.vby{padding:4px 13px;border-radius:999px;background:#b02a74;color:#fff;font-size:14px;line-height:1.5;white-space:nowrap}
+.vbox{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
+.vbox video{width:min(100cqw,177.77cqh);height:auto;aspect-ratio:16/9;border-radius:10px}
+@media(max-width:1100px){.vbar,.vnav{gap:5px}.vbar .nav{font-size:13px;padding:3px 9px}.vbar .nav svg{display:none}.vbar h1{font-size:16px;margin:0 1px}.vbar .chaps{gap:4px}.vbar .chaps button{font-size:13px;padding:3px 7px}.vby{font-size:12px;padding:4px 8px}}
+@media(max-width:800px){.vbar{flex-wrap:wrap;gap:8px 5px}.vby{margin-left:auto}.vbar .chaps{order:1;width:100%}.vbar .chaps button{flex:1;padding:3px 0}.vbox{place-items:start center}}
+@media(max-width:420px){.vpage{padding:8px 6px}.vbar .nav{font-size:12.5px;padding:3px 7px}.vbar h1{font-size:15px}.vbar .chaps{gap:3px}.vbar .chaps button{font-size:12px;letter-spacing:-.4px;border-width:1.5px}.vby{font-size:11px;padding:4px 7px}}
+@media(max-height:440px){.vpage{padding:5px 10px;gap:6px}.vbar .nav,.vbar .chaps button{min-height:30px}}

@@ -36,9 +36,9 @@
   function video(p, n) {
     const ch = (window.CHAPTERS || {})[p.video] || [];
     const other = p.solution ? nav(`#/linear/${n}/solution`, 'book', '看詳解') : '';
-    return `<div class="wrap"><nav class="crumb">${LIST}${other}</nav><h1>第 ${n} 題　教學影片</h1>
-      <video controls playsinline preload="metadata" src="docs/videos/${p.video}" poster="docs/videos/${p.video.replace('.mp4', '.jpg')}"></video>
-      <div class="chaps">${ch.map((t, i) => `<button type="button" data-t="${t}">${i + 1}. ${STEPS[i]}</button>`).join('')}</div></div>`;
+    return `<div class="vpage"><div class="vbar"><nav class="vnav">${LIST}${other}</nav><h1 aria-label="第 ${n} 題　教學影片">第 ${n} 題</h1>
+      <div class="chaps">${ch.map((t, i) => `<button type="button" data-t="${t}">${i + 1}. ${STEPS[i]}</button>`).join('')}</div><b class="vby">鍾元杰 老師 製作</b></div>
+      <div class="vbox"><video controls playsinline preload="metadata" src="docs/videos/${p.video}" poster="docs/videos/${p.video.replace('.mp4', '.jpg')}"></video></div></div>`;
   }
   function bindVideo() {
     const v = app.querySelector('video');
@@ -57,6 +57,7 @@
     if(sec==='linear' && p && kind==='solution') app.innerHTML=solution(p,n);
     else if(sec==='linear' && p && kind==='video') app.innerHTML=video(p,n);
     else app.innerHTML=linear();
+    document.body.classList.toggle('watching', !!app.querySelector('.vpage'));
     bindVideo();
     window.scrollTo(0, 0);
   }
