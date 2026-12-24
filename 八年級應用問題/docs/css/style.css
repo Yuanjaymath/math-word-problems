@@ -3,13 +3,6 @@
 body{margin:0;color:var(--ink);background:linear-gradient(160deg,#fff7e0,#ffe9d2 55%,#d9f5ef) fixed;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:18px;line-height:1.75}
 a{color:inherit}
 :focus-visible{outline:4px solid #1257c9;outline-offset:3px;border-radius:12px}
-.menu{min-height:100vh;display:flex;align-items:center;justify-content:center}
-.menu-pic{position:relative;width:min(100vw,177.7vh)}
-.menu-pic img{display:block;width:100%;height:auto}
-.menu-pic a{position:absolute;border-radius:7% / 18%;transition:.15s}
-.menu-pic a:hover{background:#ffffff40;box-shadow:0 0 0 6px #fff,0 0 30px 10px #ffe27a}
-.hot1{left:41.1%;top:14.6%;width:44%;height:28%}
-.hot2{left:40.9%;top:45.4%;width:44.8%;height:27.8%}
 .wrap{max-width:1080px;margin:auto;padding:24px 20px 60px}
 .crumb{display:flex;gap:8px 20px;flex-wrap:wrap}
 .crumb{gap:14px!important;padding:4px 0 10px}

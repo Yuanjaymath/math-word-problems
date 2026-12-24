@@ -3,16 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// 舊網址（例如 #/quadratic/3/video）自動轉到新的年級頁面
+(function () {
+  const m = location.hash.match(/^#\/(linear|quadratic)(\/|$)/);
+  if (m) location.replace((m[1] === 'linear' ? '七' : '八') + '年級應用問題/index.html' + location.hash);
+})();
+</script>
 <title>應用問題學習網</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="docs/css/style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#fff7e0,#ffe9d2 55%,#d9f5ef) fixed}
+:focus-visible{outline:4px solid #1257c9;outline-offset:3px}
+.menu{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.menu-pic{position:relative;width:min(100vw,177.7vh)}
+.menu-pic img{display:block;width:100%;height:auto}
+.menu-pic a{position:absolute;border-radius:7% / 18%;transition:.15s}
+.menu-pic a:hover{background:#ffffff40;box-shadow:0 0 0 6px #fff,0 0 30px 10px #ffe27a}
+.hot1{left:41.1%;top:14.6%;width:44%;height:28%}
+.hot2{left:40.9%;top:45.4%;width:44.8%;height:27.8%}
+</style>
+<link rel="stylesheet" href="css/credit.css">
 </head>
 <body>
-<main id="app"></main>
-<noscript>請開啟瀏覽器的 JavaScript 功能，才能使用本網頁。</noscript>
-<script src="docs/data/quadratic.js"></script>
-<script src="docs/data/chapters.js"></script>
-<script src="docs/data/quadratic-solutions.js"></script>
-<script src="docs/js/app.js"></script>
+<div class="credit float"><b>鍾元杰 老師 製作</b></div>
+<main class="menu"><div class="menu-pic">
+<img src="images/menu.jpg" width="1672" height="941" alt="應用問題選單">
+<a class="hot1" href="七年級應用問題/index.html" aria-label="七年級：一元一次應用問題"></a>
+<a class="hot2" href="八年級應用問題/index.html" aria-label="八年級：一元二次應用問題"></a>
+</div></main>
 </body>
 </html>

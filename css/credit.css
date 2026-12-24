@@ -1,0 +1,10 @@
+/* 右上角署名：總首頁、七年級、八年級共用 */
+.credit{position:sticky;top:0;z-index:100;display:flex;justify-content:flex-end;padding:8px 14px;background:#fff7e0f2;box-shadow:0 2px 10px #b4803030}
+.credit b{padding:5px 20px;border-radius:999px;border:3px solid #fff;background:#b02a74;color:#fff;font:800 21px/1.5 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;white-space:nowrap;box-shadow:0 3px 10px #0004}
+/* 總首頁：只浮在圖片右上角，不加底色橫條 */
+.credit.float{position:fixed;right:0;background:none;box-shadow:none;pointer-events:none}
+@media(max-width:480px),(max-height:480px){.credit{padding:5px 8px}.credit b{font-size:17px;padding:3px 14px}}
+/* 七年級詳解的題目捲動時會固定在頂端，讓它停在署名下方 */
+.credit:not(.float)~#app .q{top:var(--credit-h)}
+:root{--credit-h:63px}
+@media(max-width:480px),(max-height:480px){:root{--credit-h:47px}}

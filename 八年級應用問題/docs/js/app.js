@@ -9,18 +9,9 @@
     play: '<path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/>'
   };
   const nav = (href, icon, label) => `<a class="nav ${icon}" href="${href}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[icon]}</svg>${label}</a>`;
-  const HOME = nav('#/', 'home', '回首頁');
+  const HOME = nav('../index.html', 'home', '回首頁');
   const LIST = nav('#/quadratic', 'list', '回題目列表');
 
-  function menu() {
-    return `<div class="menu"><div class="menu-pic">
-      <img src="docs/images/menu.jpg" width="1672" height="941" alt="應用問題選單">
-      <a class="hot1" href="#/linear" aria-label="一元一次應用問題"></a>
-      <a class="hot2" href="#/quadratic" aria-label="一元二次應用問題"></a></div></div>`;
-  }
-  function linear() {
-    return `<div class="wrap"><nav class="crumb">${HOME}</nav><h1>一元一次應用問題</h1><p class="q">題目準備中</p></div>`;
-  }
   function btn(ok, n, kind, label, cls) {
     return ok ? `<a class="btn ${cls}" href="#/quadratic/${n}/${kind}" aria-label="第 ${n} 題${label}">${label}</a>`
               : `<span class="btn off">${label}製作中</span>`;
@@ -57,11 +48,9 @@
   function route() {
     const [, sec, n, kind] = location.hash.split('/');
     const p = list[n - 1];
-    if (sec === 'linear') app.innerHTML = linear();
-    else if (sec === 'quadratic' && p && p[kind] && kind === 'solution') app.innerHTML = solution(p, n);
+    if (sec === 'quadratic' && p && p[kind] && kind === 'solution') app.innerHTML = solution(p, n);
     else if (sec === 'quadratic' && p && p[kind] && kind === 'video') app.innerHTML = video(p, n);
-    else if (sec === 'quadratic') app.innerHTML = quadratic();
-    else app.innerHTML = menu();
+    else app.innerHTML = quadratic();
     bindVideo();
     window.scrollTo(0, 0);
   }
