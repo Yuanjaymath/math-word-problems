@@ -1,6 +1,7 @@
 (function () {
   const app = document.getElementById('app');
-  const STEPS = ['瞭解題意', '設方程式', '列方程式', '解方程式', '驗算作答'];
+  // 能求出數字的題目用五步驟；答案含未知數的題目用三步驟
+  const STEPS = { 5: ['瞭解題意', '設未知數', '列方程式', '解方程式', '驗算作答'], 3: ['瞭解題意', '設未知數', '列式作答'] };
   const list = window.LINEAR;
   const ICON = {
     home: '<path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6"/>',
@@ -31,13 +32,13 @@
   function solution(p, n) {
     const other = p.video ? nav(`#/linear/${n}/video`, 'play', '看教學影片') : '';
     return `<div class="wrap"><nav class="crumb">${LIST}${other}</nav><h1>第 ${n} 題　詳解</h1><p class="q">${p.q}</p>` +
-      p.solution.map((h, i) => `<section class="step"><h2>${i + 1}. ${STEPS[i]}</h2>${h}</section>`).join('') + '</div>';
+      p.solution.map((h, i, a) => `<section class="step"><h2>${i + 1}. ${STEPS[a.length][i]}</h2>${h}</section>`).join('') + '</div>';
   }
   function video(p, n) {
     const ch = (window.CHAPTERS || {})[p.video] || [];
     const other = p.solution ? nav(`#/linear/${n}/solution`, 'book', '看詳解') : '';
     return `<div class="vpage"><div class="vbar"><nav class="vnav">${LIST}${other}</nav><h1 aria-label="第 ${n} 題　教學影片">第 ${n} 題</h1>
-      <div class="chaps">${ch.map((t, i) => `<button type="button" data-t="${t}">${i + 1}. ${STEPS[i]}</button>`).join('')}</div><b class="vby">鍾元杰 老師 製作</b></div>
+      <div class="chaps">${ch.map((t, i, a) => `<button type="button" data-t="${t}">${i + 1}. ${STEPS[a.length][i]}</button>`).join('')}</div><b class="vby">鍾元杰 老師 製作</b></div>
       <div class="vbox"><video controls playsinline preload="metadata" src="docs/videos/${p.video}" poster="docs/videos/${p.video.replace('.mp4', '.jpg')}"></video></div></div>`;
   }
   function bindVideo() {
@@ -64,11 +65,3 @@
   window.addEventListener('hashchange', route);
   route();
 })();
-/* route21 */
-document.addEventListener('click',event=>{
- const b=event.target.closest('.travel21 button[data-hour]');
- if(!b)return;
- const section=b.closest('section');
- section.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- section.querySelectorAll('figure').forEach((x,j)=>x.hidden=j!==Number(b.dataset.hour));
-});
